@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range includes spin one half at n=1 and both integral and half-integral positive spins. Spin zero is excluded.",
+      "clause": "spin-range-and-settings",
+      "conclusion": "Each positive spin admits witnesses in the specified representation for the joint probability constraints below.",
+      "definitions": "Spin s is n/2, so Fin (n + 1) indexes the standard complex spin space of dimension 2s+1 for one system.",
+      "dependencies": "Eq. (21) supplies the upper bound for the source interpretation. The frozen target itself imports Mathlib and asserts attainment.",
+      "hypotheses": "The sole restriction on n is positivity. Each of the four real coordinate vectors has squared length one.",
+      "nonvacuity": "A direction along the z axis is a unit direction in every permitted representation. The positive success requirement still has substantive content.",
+      "quantifiers": "Every natural number n with n at least one has its own existential state, four directions, four labels and four projectors.",
+      "scope_and_credit": "The conclusion on page 4 and Appendix B on page 5 attribute this all-spin conjecture to Choudhary, Goyal, Konrad and Ghosh.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first column of Jplus is zero because no row lies immediately above it. The same formula covers dimension two and every larger dimension.",
+      "clause": "spin-component",
+      "conclusion": "The linear combination represents a physical spin component in the given spin representation.",
+      "definitions": "Jplus raises m in the basis m=s-r. Its adjoint lowers m, and the displayed Jx, Jy and diagonal Jz give the component along u.",
+      "dependencies": "The required raising, Cartesian and direction formulas are all defined in the frozen Target on lines 6 through 29.",
+      "hypotheses": "The real coefficient vector lies in three dimensions and has Euclidean norm one. The matrices are written with hbar set to one.",
+      "nonvacuity": "The source examples allow A1=B2 and A2=B1. The existence of four settings permits their reuse across times.",
+      "quantifiers": "For the given n each existential setting chooses its own real unit direction, with no universal quantifier over directions.",
+      "scope_and_credit": "The spin restriction is the one in the source Conclusion and Appendix B. Eq. (21) also covers general projective measurements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predicate allows a zero projector for an empty eigenspace. Only PA1 can be zero under the probability constraints, and that witness can be repaired.",
+      "clause": "spectral-outcomes",
+      "conclusion": "The complementary outcome collects every other result by taking the identity minus the labelled projector, as in the paper on page 2.",
+      "definitions": "A self-adjoint idempotent is the orthogonal projector onto its fixed space. The equivalence identifies that space with the entire labelled eigenspace.",
+      "dependencies": "Projector self-adjointness gives the squared-norm interpretation of the sequential probabilities. Full eigenspaces implement the Lüders rule.",
+      "hypotheses": "The four projector predicates are imposed jointly on the paired spin components and outcomes, so none can be selected independently of its setting.",
+      "nonvacuity": "Success forces PA2 and PB2 to be nonzero, and Eq. (7) then forces PB1 to be nonzero. If PA1 is zero, Eq. (6) forces PB2 to kill psi. Reusing the B2 setting and label for A1 preserves both first-setting zeros.",
+      "quantifiers": "The four real labels and projectors are existential. The fixed-vector equivalence holds for all vectors of the corresponding spin space.",
+      "scope_and_credit": "The source defines eigenspace and complement projections on page 2. TrureTuring uses the genuine top eigenvalue +s for all four labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the first projection annihilates the state, the joint probability is zero and the formula still makes sense without dividing by the first probability.",
+      "clause": "lueders-order",
+      "conclusion": "The ordered joint probability is the expectation of PX PY PX and is the squared norm of PY PX applied to the state for orthogonal projectors.",
+      "definitions": "The matrix product sandwiches the second projector between two copies of the first. The dot product applies complex conjugation to the initial vector.",
+      "dependencies": "The real probability embeds in the complex scalar formula for Hermitian projections. The equalities use the same real constants in that embedding.",
+      "hypotheses": "The measurements are ideal Lüders projective measurements with no intervening evolution, as specified in the source note [19].",
+      "nonvacuity": "A nonzero first result can be followed by a nonzero second result. In the target the fourth condition imposes the stronger value one quarter.",
+      "quantifiers": "The definition takes one initial state and one ordered pair of projectors. The four conditions use the same state in separate setting pairs.",
+      "scope_and_credit": "The probability convention is that of the original paper, Eqs. (5) through (8). Its setting choices can be made independently in the experiment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A global phase leaves every joint probability invariant. The normalization condition excludes the zero vector.",
+      "clause": "state-normalization",
+      "conclusion": "The unit vector supplies normalized Born probabilities for the four pairs of measurements on the same spin space.",
+      "definitions": "The state is a complex vector indexed by Fin (n + 1), and the scalar star psi dot psi is the squared norm of that vector.",
+      "dependencies": "This norm condition uses the complex dot product and the same vector that appears as both bra and ket in seqProb.",
+      "hypotheses": "The only state restriction here is the norm-one condition. The source probability derivation uses a pure initial state.",
+      "nonvacuity": "Finite-dimensional spin spaces admit unit vectors for every positive n, and the fourth equality requires a genuinely positive event.",
+      "quantifiers": "Each positive spin has one existential normalized state, shared by the four setting pairs in the Hardy experiment.",
+      "scope_and_credit": "The pure-state derivation is on page 2 of the source. The spin-eigenstate restriction discussed in reference [8] is outside this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero first marginal makes this joint event impossible directly. Zero joint probability alone does not require that marginal to vanish.",
+      "clause": "first-hardy-zero",
+      "conclusion": "The joint probability of observing a1 first and then b1 vanishes, matching Eq. (1) and its Lüders form Eq. (5).",
+      "definitions": "PA1 and PB1 denote the projectors for the selected events a1 and b1, in that chronological order.",
+      "dependencies": "Target lines 37 through 39 implement the chronological joint probability using the A1 projector twice.",
+      "hypotheses": "The initial state is normalized. Both selected projectors satisfy their spectral predicates in the same spin space.",
+      "nonvacuity": "This zero relates only the A1/B1 setting pair. The A2/B2 success event is separately required to have positive probability.",
+      "quantifiers": "Both chosen labels are existential, and this equality uses the A1 and B1 settings of the same witness tuple.",
+      "scope_and_credit": "This is the first Hardy zero in the 2013 paper. It is one of the four constraints reused for the spin attainment conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If PA1 is zero, the complement is the identity, so this equality says the b2 projector annihilates the state.",
+      "clause": "second-hardy-zero",
+      "conclusion": "The probability of the complementary first event followed by b2 is zero, as in Eqs. (2) and (6).",
+      "definitions": "The operator 1 minus PA1 collects all A1 outcomes different from a1. PB2 selects the outcome b2 at the second time.",
+      "dependencies": "The identity in the complement is the matrix identity. The seqProb sandwich uses the first complement in both outer positions.",
+      "hypotheses": "A1 and B2 are spin components on the same system. The first projector is the orthogonal complement of the a1-eigenspace.",
+      "nonvacuity": "A complementary first outcome may have positive marginal probability although its specified joint event is forbidden.",
+      "quantifiers": "The A1 label is the same chosen a1 as in the first zero, and B2 uses the same b2 as in the success term.",
+      "scope_and_credit": "The prior paper specifies the complement and its ordering on pages 1 and 2. The freeze preserves the same outcome indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Under the positive success equality PA2 does not annihilate the initial state, so PB1 cannot be the zero projector here.",
+      "clause": "third-hardy-zero",
+      "conclusion": "The joint probability of a2 followed by an outcome other than b1 is zero, as in Eqs. (3) and (7).",
+      "definitions": "PA2 projects onto the a2-eigenspace. The second operator 1 minus PB1 is the complete complement of the b1 outcome.",
+      "dependencies": "The sandwich uses PA2 on both sides and the complement of PB1 in the middle. Thus the complement is at the later time.",
+      "hypotheses": "Both operators come from the same existential witnesses, with orthogonal projectors for their respective settings.",
+      "nonvacuity": "The zero forbids the complementary B1 outcome after a2. It remains compatible with the strictly positive B2 event.",
+      "quantifiers": "The same a2 is selected in this equality and the success equality. The label b1 is shared with the first zero.",
+      "scope_and_credit": "Equations (3) and (7) of the source prescribe the third Hardy zero, including its complement at the second measurement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Spin one half is included as the first case. The source cites prior qubit work and gives explicit spin one and spin three halves examples.",
+      "clause": "quarter-attainment",
+      "conclusion": "The last probability equals one quarter. This refines the positivity in Eq. (8) by attaining the Eq. (21) upper bound.",
+      "definitions": "The a2 and b2 probabilities use their selected eigenspaces and the same normalized pure state as in the other three clauses.",
+      "dependencies": "Eq. (21) supplies the other direction needed to read attainment as the conjectured maximum. The fixed Lean theorem proves the attainment direction.",
+      "hypotheses": "The attainment case is subject to all four direction constraints, the spectral conditions and the three previous Hardy zeros.",
+      "nonvacuity": "The success event is strictly positive and forces both of its selected eigenspaces to be nonzero. The target demands actual attainment.",
+      "quantifiers": "For every positive n the same witnesses satisfying the three Hardy zeros must also attain one quarter.",
+      "scope_and_credit": "Appendix B leaves all positive spins as a conjecture. The existing TrureTuring result supplies universal attainment in the same setting.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "608d856da2faeb78e8579ddb2e8f5585a4477e80afb07040672f6462272fbfdf",
+  "repository": "lean4human/L4H-20261209-155204-B411-TemporalHardySpinAttainment",
+  "reviewer_operation": "site-review-13DeZfgGl7erBz_-8f_AMy5GSvLyRt-oJtSoUQF9B9Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The freeze retains the positive-spin domain from Appendix B, its spin-component restriction, the single normalized pure state, and the two ordered measurement choices at each time. The definitions and complements implement the Lüders probabilities of Eqs. (5) through (8) with no intervening evolution by note [19]. The three zeros and the equality at the Eq. (21) bound express the unresolved attainment part of the stated maximum. The empty-eigenspace edge case is accounted for in the spectral-outcomes clause.",
+  "source_digest": "f9eb581392ac3c4b7516e10f3fa4fcd86409fa075dd1375eb73dd759a24c33cd",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "达到上界意味着即使测量限于物理自旋分量，每个正自旋表示中的时序哈代成功概率最大值也相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain starts at spin one half and allows settings to coincide across times. The zero-projector case for an empty A1 eigenspace can be replaced by the B2 setting and its genuine outcome without changing the remaining constraints.",
+        "correspondence": {
+          "conclusion": "For each positive integer n there is a realization of spin n/2 whose fourth probability equals one quarter. Eq. (21) already supplies the upper bound.",
+          "correspondence": "README lines 5 through 22 specify the witnesses and four probabilities. Target lines 6 through 56 implement those objects and ordered constraints.",
+          "definitions": "The frozen spin matrices give the standard component along a real unit direction. Orthogonal projectors onto full outcome eigenspaces and their complements give the ordered Lüders probabilities.",
+          "hypotheses": "Use one positive-spin system, a normalized pure state and four spin-component settings, with no intervening evolution. The first three Hardy probabilities vanish.",
+          "reviewer": "site-review-13DeZfgGl7erBz_-8f_AMy5GSvLyRt-oJtSoUQF9B9Y",
+          "scope": "This registers the universal spin-component attainment conjecture of the 2013 source. The arbitrary-observable result and the special spin examples are prior results in the paper.",
+          "source_statement": "Appendix B, General spin, page 5 conjectures a maximum temporal Hardy success probability of 25 percent for any spin system. The page 4 Conclusion explicitly restricts this part to spin measurements."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines the spin matrices, spectral projector predicate and probability locally. The paper supplies the experiment and upper bound. The separate TrureTuring proof cites a fixed upstream revision.",
+        "domains": "The spin is n/2 for n at least one. The state space is complex of dimension n+1, directions are unit vectors in real dimension three, and labels are real.",
+        "evidence": {
+          "audit_sha256": "2ba6189821df25cae7f4cff34c4207adf6663d41d2a049b4725f885f8409b986",
+          "owner_pull_request": 1,
+          "proposal_sha256": "608d856da2faeb78e8579ddb2e8f5585a4477e80afb07040672f6462272fbfdf"
+        },
+        "nonvacuity": "The common state has squared norm one and the final joint probability must attain one quarter. The conditions on the three zeros alone would not witness the conjecture.",
+        "preparer": "site-publication-1c5185dcd47747bd0a451fa1258516f0a3040d5b",
+        "reviewer": "site-review-13DeZfgGl7erBz_-8f_AMy5GSvLyRt-oJtSoUQF9B9Y",
+        "source_sha256": "f9eb581392ac3c4b7516e10f3fa4fcd86409fa075dd1375eb73dd759a24c33cd",
+        "target_digest": "a36aa312621eb21ac9609ca043f54997a48703b23491de529891cfb162538f02"
+      },
       "source": {
         "authors": [
           "Sujit K Choudhary",
@@ -37,7 +61,7 @@
         "revision": "1c5185dcd47747bd0a451fa1258516f0a3040d5b",
         "sha256": "f9eb581392ac3c4b7516e10f3fa4fcd86409fa075dd1375eb73dd759a24c33cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a36aa312621eb21ac9609ca043f54997a48703b23491de529891cfb162538f02"
     }
   }

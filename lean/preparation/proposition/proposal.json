@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $n\\in\\mathbb{N}$ with $n\\ge 1$, show that a single system of spin $s=n/2$ admits a normalized pure state $\\psi$, four spin-component settings $A_1,A_2,B_1,B_2$, and real outcome labels $a_1,a_2,b_1,b_2$ satisfying the following equalities.",
+      "id": "spin-range-and-settings",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    ∃ (uA₁ uA₂ uB₁ uB₂ : Fin 3 → ℝ) (a₁ a₂ b₁ b₂ : ℝ)\n      (PA₁ PA₂ PB₁ PB₂ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) (ψ : Fin (n + 1) → ℂ),\n      (∑ i, uA₁ i ^ 2 = 1) ∧ (∑ i, uA₂ i ^ 2 = 1) ∧\n      (∑ i, uB₁ i ^ 2 = 1) ∧ (∑ i, uB₂ i ^ 2 = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the Hilbert space $\\mathbb{C}^{n+1}$ and units $\\hbar=1$. A spin component has the form $u_xJ_x+u_yJ_y+u_zJ_z$, where $u\\in\\mathbb{R}^3$ is a unit vector and $J_x,J_y,J_z$ are the standard spin-$s$ matrices.",
+      "id": "spin-component",
+      "lean_fragment": "/-- The spin raising matrix in the basis ordered from magnetic number s to -s. -/\nnoncomputable def TemporalHardySpinTarget.Jplus (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  fun i r =>\n    let s : ℝ := (n : ℝ) / 2\n    let m : ℝ := s - r.val\n    if i.val + 1 = r.val then (Real.sqrt (s * (s + 1) - m * (m + 1)) : ℂ) else 0\n\nnoncomputable def TemporalHardySpinTarget.Jx (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (1 / 2 : ℂ) • (Jplus n + (Jplus n)ᴴ)\n\nnoncomputable def TemporalHardySpinTarget.Jy (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (1 / (2 * Complex.I) : ℂ) • (Jplus n - (Jplus n)ᴴ)\n\nnoncomputable def TemporalHardySpinTarget.Jz (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  diagonal fun i => (((n : ℝ) / 2 - i.val : ℝ) : ℂ)\n\n/-- The component of spin along u. -/\nnoncomputable def TemporalHardySpinTarget.spinComponent (n : ℕ) (u : Fin 3 → ℝ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (u 0 : ℂ) • Jx n + (u 1 : ℂ) • Jy n + (u 2 : ℂ) • Jz n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each measurement uses the Lüders rule. For a setting $M$ and real label $a$, write $P(M,a)$ for the orthogonal projector onto the $a$-eigenspace and $P(M,\\neg a)=I-P(M,a)$ for the complementary event.",
+      "id": "spectral-outcomes",
+      "lean_fragment": "/-- An orthogonal projector onto the full eigenspace of M for the label a. -/\ndef TemporalHardySpinTarget.IsSpectralProjector {n : ℕ}\n    (M P : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) (a : ℝ) : Prop :=\n  P * P = P ∧ Pᴴ = P ∧ ∀ v, P *ᵥ v = v ↔ M *ᵥ v = (a : ℂ) • v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With no evolution between the measurements, the joint probability for measuring $X$ first and $Y$ second is $p_\\psi(X,x;Y,y)=\\langle\\psi,P(X,x)P(Y,y)P(X,x)\\psi\\rangle$.",
+      "id": "lueders-order",
+      "lean_fragment": "/-- The ordered joint probability for Lüders measurements with projectors PX and PY. -/\nnoncomputable def TemporalHardySpinTarget.seqProb {n : ℕ} (ψ : Fin (n + 1) → ℂ)\n    (PX PY : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) : ℂ :=\n  star ψ ⬝ᵥ ((PX * PY * PX) *ᵥ ψ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a normalized pure state $\\psi$",
+      "id": "state-normalization",
+      "lean_fragment": "star ψ ⬝ᵥ ψ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_\\psi(A_1,a_1;B_1,b_1) &= 0,\\\\",
+      "id": "first-hardy-zero",
+      "lean_fragment": "seqProb ψ PA₁ PB₁ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_\\psi(A_1,\\neg a_1;B_2,b_2) &= 0,\\\\",
+      "id": "second-hardy-zero",
+      "lean_fragment": "seqProb ψ (1 - PA₁) PB₂ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_\\psi(A_2,a_2;B_1,\\neg b_1) &= 0,\\\\",
+      "id": "third-hardy-zero",
+      "lean_fragment": "seqProb ψ PA₂ (1 - PB₁) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_\\psi(A_2,a_2;B_2,b_2) &= \\tfrac14.",
+      "id": "quarter-attainment",
+      "lean_fragment": "seqProb ψ PA₂ PB₂ = 1 / 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c5185dcd47747bd0a451fa1258516f0a3040d5b",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the state, settings and outcome projectors together with the three zero probabilities and exact attainment of one quarter.",
+      "credit": "Choudhary, Goyal, Konrad and Ghosh gave the upper bound and the spin one and spin three halves examples and conjectured all-spin attainment. The fixed TrureTuring declaration proves the attainment proposition.",
+      "motivation": "The question asks whether the same optimal temporal Hardy success probability can be attained at every positive spin using physical spin components.",
+      "statement": "For every $n\\in\\mathbb{N}$ with $n\\ge 1$, show that a single system of spin $s=n/2$ admits a normalized pure state $\\psi$, four spin-component settings $A_1,A_2,B_1,B_2$, and real outcome labels $a_1,a_2,b_1,b_2$ satisfying the following equalities.\n\n$$\n\\begin{aligned}\np_\\psi(A_1,a_1;B_1,b_1) &= 0,\\\\\np_\\psi(A_1,\\neg a_1;B_2,b_2) &= 0,\\\\\np_\\psi(A_2,a_2;B_1,\\neg b_1) &= 0,\\\\\np_\\psi(A_2,a_2;B_2,b_2) &= \\tfrac14.\n\\end{aligned}\n$$",
+      "title": "Temporal Hardy conjecture on attaining one quarter with spin measurements for every positive spin"
+    },
+    "zh": {
+      "contribution": "冻结目标固定同一个归一化初态、四个测量设置及结果投影，要求三项联合概率为零，第四项恰为四分之一。",
+      "credit": "Choudhary、Goyal、Konrad 和 Ghosh 给出上界及自旋一和二分之三的达到例，并提出一般猜想。固定的 TrureTuring 声明证明任意正自旋的达到性。",
+      "motivation": "论文已给出时序哈代成功概率的四分之一上界，猜想每个正自旋系统都能仅用自旋分量测量达到它。",
+      "statement": "对每个满足 $n\\ge 1$ 的自然数 $n\\in\\mathbb{N}$，证明单个自旋 $s=n/2$ 的系统存在归一化纯态 $\\psi$、四个自旋分量测量设置 $A_1,A_2,B_1,B_2$ 及实数结果标签 $a_1,a_2,b_1,b_2$，使下列等式成立。\n\n$$\n\\begin{aligned}\np_\\psi(A_1,a_1;B_1,b_1) &= 0,\\\\\np_\\psi(A_1,\\neg a_1;B_2,b_2) &= 0,\\\\\np_\\psi(A_2,a_2;B_1,\\neg b_1) &= 0,\\\\\np_\\psi(A_2,a_2;B_2,b_2) &= \\tfrac14.\n\\end{aligned}\n$$",
+      "title": "任意正自旋系统以自旋测量达到四分之一成功概率的时序哈代猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155204-B411-TemporalHardySpinAttainment",
+  "review_scope": {
+    "boundary_cases": "The domain starts at spin one half and allows settings to coincide across times. The zero-projector case for an empty A1 eigenspace can be replaced by the B2 setting and its genuine outcome without changing the remaining constraints.",
+    "correspondence": {
+      "conclusion": "For each positive integer n there is a realization of spin n/2 whose fourth probability equals one quarter. Eq. (21) already supplies the upper bound.",
+      "correspondence": "README lines 5 through 22 specify the witnesses and four probabilities. Target lines 6 through 56 implement those objects and ordered constraints.",
+      "definitions": "The frozen spin matrices give the standard component along a real unit direction. Orthogonal projectors onto full outcome eigenspaces and their complements give the ordered Lüders probabilities.",
+      "hypotheses": "Use one positive-spin system, a normalized pure state and four spin-component settings, with no intervening evolution. The first three Hardy probabilities vanish.",
+      "reviewer": "site-review-13DeZfgGl7erBz_-8f_AMy5GSvLyRt-oJtSoUQF9B9Y",
+      "scope": "This registers the universal spin-component attainment conjecture of the 2013 source. The arbitrary-observable result and the special spin examples are prior results in the paper.",
+      "source_statement": "Appendix B, General spin, page 5 conjectures a maximum temporal Hardy success probability of 25 percent for any spin system. The page 4 Conclusion explicitly restricts this part to spin measurements."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and defines the spin matrices, spectral projector predicate and probability locally. The paper supplies the experiment and upper bound. The separate TrureTuring proof cites a fixed upstream revision.",
+    "domains": "The spin is n/2 for n at least one. The state space is complex of dimension n+1, directions are unit vectors in real dimension three, and labels are real.",
+    "nonvacuity": "The common state has squared norm one and the final joint probability must attain one quarter. The conditions on the three zeros alone would not witness the conjecture.",
+    "preparer": "site-publication-1c5185dcd47747bd0a451fa1258516f0a3040d5b",
+    "reviewer": "site-review-13DeZfgGl7erBz_-8f_AMy5GSvLyRt-oJtSoUQF9B9Y",
+    "source_sha256": "f9eb581392ac3c4b7516e10f3fa4fcd86409fa075dd1375eb73dd759a24c33cd",
+    "target_digest": "a36aa312621eb21ac9609ca043f54997a48703b23491de529891cfb162538f02"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sujit K Choudhary",
+      "Sandeep K Goyal",
+      "Thomas Konrad",
+      "Sibasish Ghosh"
+    ],
+    "locator": "arXiv:1302.5296v1, 21 February 2013. Appendix B, “General spin,” p. 5, right column, “We conjecture that the maximum of the success probability appearing in the temporal version of Hardy’s argument is 25% for any spin-s system.” The Conclusion, p. 4, first paragraph, restates the conjecture for spin measurements.",
+    "path": "README.md",
+    "prior_credit": "Choudhary, Goyal, Konrad and Ghosh give the upper bound in Eq. (21) and attain it with spin measurements at spin 1 and spin 3/2 in Appendix B. The cited TrureTuring theorem D5.S3.Quantum.Contextuality.TemporalHardySpinAttainment.result establishes attainment for every positive spin.",
+    "revision": "1c5185dcd47747bd0a451fa1258516f0a3040d5b",
+    "sha256": "f9eb581392ac3c4b7516e10f3fa4fcd86409fa075dd1375eb73dd759a24c33cd"
+  },
+  "source_digest": "f9eb581392ac3c4b7516e10f3fa4fcd86409fa075dd1375eb73dd759a24c33cd",
+  "sources": {
+    "README.md": {
+      "sha256": "f9eb581392ac3c4b7516e10f3fa4fcd86409fa075dd1375eb73dd759a24c33cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\nopen Matrix\n\n/-- The spin raising matrix in the basis ordered from magnetic number s to -s. -/\nnoncomputable def TemporalHardySpinTarget.Jplus (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  fun i r =>\n    let s : ℝ := (n : ℝ) / 2\n    let m : ℝ := s - r.val\n    if i.val + 1 = r.val then (Real.sqrt (s * (s + 1) - m * (m + 1)) : ℂ) else 0\n\nnoncomputable def TemporalHardySpinTarget.Jx (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (1 / 2 : ℂ) • (Jplus n + (Jplus n)ᴴ)\n\nnoncomputable def TemporalHardySpinTarget.Jy (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (1 / (2 * Complex.I) : ℂ) • (Jplus n - (Jplus n)ᴴ)\n\nnoncomputable def TemporalHardySpinTarget.Jz (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  diagonal fun i => (((n : ℝ) / 2 - i.val : ℝ) : ℂ)\n\n/-- The component of spin along u. -/\nnoncomputable def TemporalHardySpinTarget.spinComponent (n : ℕ) (u : Fin 3 → ℝ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (u 0 : ℂ) • Jx n + (u 1 : ℂ) • Jy n + (u 2 : ℂ) • Jz n\n\n/-- An orthogonal projector onto the full eigenspace of M for the label a. -/\ndef TemporalHardySpinTarget.IsSpectralProjector {n : ℕ}\n    (M P : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) (a : ℝ) : Prop :=\n  P * P = P ∧ Pᴴ = P ∧ ∀ v, P *ᵥ v = v ↔ M *ᵥ v = (a : ℂ) • v\n\n/-- The ordered joint probability for Lüders measurements with projectors PX and PY. -/\nnoncomputable def TemporalHardySpinTarget.seqProb {n : ℕ} (ψ : Fin (n + 1) → ℂ)\n    (PX PY : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) : ℂ :=\n  star ψ ⬝ᵥ ((PX * PY * PX) *ᵥ ψ)\n\nopen TemporalHardySpinTarget\n\n/-- Attainment in Appendix B, General spin, of arXiv:1302.5296v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    ∃ (uA₁ uA₂ uB₁ uB₂ : Fin 3 → ℝ) (a₁ a₂ b₁ b₂ : ℝ)\n      (PA₁ PA₂ PB₁ PB₂ : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) (ψ : Fin (n + 1) → ℂ),\n      (∑ i, uA₁ i ^ 2 = 1) ∧ (∑ i, uA₂ i ^ 2 = 1) ∧\n      (∑ i, uB₁ i ^ 2 = 1) ∧ (∑ i, uB₂ i ^ 2 = 1) ∧\n      IsSpectralProjector (spinComponent n uA₁) PA₁ a₁ ∧\n      IsSpectralProjector (spinComponent n uA₂) PA₂ a₂ ∧\n      IsSpectralProjector (spinComponent n uB₁) PB₁ b₁ ∧\n      IsSpectralProjector (spinComponent n uB₂) PB₂ b₂ ∧\n      star ψ ⬝ᵥ ψ = 1 ∧\n      seqProb ψ PA₁ PB₁ = 0 ∧ seqProb ψ (1 - PA₁) PB₂ = 0 ∧\n      seqProb ψ PA₂ (1 - PB₁) = 0 ∧ seqProb ψ PA₂ PB₂ = 1 / 4\n",
+    "state": "preparing",
+    "target_digest": "a36aa312621eb21ac9609ca043f54997a48703b23491de529891cfb162538f02"
+  },
+  "target_id": "proposition"
+}

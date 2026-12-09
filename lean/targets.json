@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155204-B411-TemporalHardySpinAttainment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $n\\in\\mathbb{N}$ with $n\\ge 1$, show that a single system of spin $s=n/2$ admits a normalized pure state $\\psi$, four spin-component settings $A_1,A_2,B_1,B_2$, and real outcome labels $a_1,a_2,b_1,b_2$ satisfying the following equalities.\n\n$$\n\\begin{aligned}\np_\\psi(A_1,a_1;B_1,b_1) &= 0,\\\\\np_\\psi(A_1,\\neg a_1;B_2,b_2) &= 0,\\\\\np_\\psi(A_2,a_2;B_1,\\neg b_1) &= 0,\\\\\np_\\psi(A_2,a_2;B_2,b_2) &= \\tfrac14.\n\\end{aligned}\n$$",
+          "title": "Temporal Hardy conjecture on attaining one quarter with spin measurements for every positive spin",
+          "value": "Attainment gives the same sharp temporal Hardy success probability in every positive-spin representation when the measurements are restricted to physical spin components."
+        },
+        "zh": {
+          "statement": "对每个满足 $n\\ge 1$ 的自然数 $n\\in\\mathbb{N}$，证明单个自旋 $s=n/2$ 的系统存在归一化纯态 $\\psi$、四个自旋分量测量设置 $A_1,A_2,B_1,B_2$ 及实数结果标签 $a_1,a_2,b_1,b_2$，使下列等式成立。\n\n$$\n\\begin{aligned}\np_\\psi(A_1,a_1;B_1,b_1) &= 0,\\\\\np_\\psi(A_1,\\neg a_1;B_2,b_2) &= 0,\\\\\np_\\psi(A_2,a_2;B_1,\\neg b_1) &= 0,\\\\\np_\\psi(A_2,a_2;B_2,b_2) &= \\tfrac14.\n\\end{aligned}\n$$",
+          "title": "任意正自旋系统以自旋测量达到四分之一成功概率的时序哈代猜想",
+          "value": "达到上界意味着即使测量限于物理自旋分量，每个正自旋表示中的时序哈代成功概率最大值也相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sujit K Choudhary",
+          "Sandeep K Goyal",
+          "Thomas Konrad",
+          "Sibasish Ghosh"
+        ],
+        "locator": "arXiv:1302.5296v1, 21 February 2013. Appendix B, “General spin,” p. 5, right column, “We conjecture that the maximum of the success probability appearing in the temporal version of Hardy’s argument is 25% for any spin-s system.” The Conclusion, p. 4, first paragraph, restates the conjecture for spin measurements.",
+        "path": "README.md",
+        "prior_credit": "Choudhary, Goyal, Konrad and Ghosh give the upper bound in Eq. (21) and attain it with spin measurements at spin 1 and spin 3/2 in Appendix B. The cited TrureTuring theorem D5.S3.Quantum.Contextuality.TemporalHardySpinAttainment.result establishes attainment for every positive spin.",
+        "revision": "1c5185dcd47747bd0a451fa1258516f0a3040d5b",
+        "sha256": "f9eb581392ac3c4b7516e10f3fa4fcd86409fa075dd1375eb73dd759a24c33cd"
+      },
+      "state": "preparing",
+      "target_digest": "a36aa312621eb21ac9609ca043f54997a48703b23491de529891cfb162538f02"
+    }
+  }
 }
